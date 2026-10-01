@@ -26,7 +26,7 @@ namespace SistemaReserva.API.Middleware
             context.Response.ContentType = "application/json";
             context.Response.StatusCode = (int)statusCode;
             var response = _env.IsDevelopment() ? new ApiException(context.Response.StatusCode.ToString(), exception.Message, exception.StackTrace) :
-                new ApiException(context.Response.StatusCode.ToString(), exception.Message, "Internal server error");
+                new ApiException(context.Response.StatusCode.ToString(), exception.Message, exception.GetType().Name);
 
             var option = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
             var json = JsonSerializer.Serialize(response, option);
