@@ -15,7 +15,7 @@ API REST para gerenciamento de recursos (salas, equipamentos, espaços) e das re
 - [Configuração](#configuração)
 - [Testes](#testes)
 - [Estrutura de pastas](#estrutura-de-pastas)
-- [Melhorias futuras](#melhorias-futuras)
+
 
 ## Demonstração online
  
