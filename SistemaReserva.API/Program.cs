@@ -5,7 +5,17 @@ using SistemaReserva.Infrastructure.Context;
 using SistemaReserva.Infrastructure.Identity;
 using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularPolicy", policy =>
+    {
+        policy.WithOrigins(
+                  "http://localhost:4200")       // produção (quando publicar)
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+        // .AllowCredentials(); // só se usar cookies; com JWT no header não precisa
+    });
+});
 // Add services to the container.
 builder.Services.AddInfrastructure(builder.Configuration);
 
@@ -20,6 +30,7 @@ builder.Services.AddControllers()
  options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
 var app = builder.Build();
+
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<BancoContext>();
@@ -41,7 +52,7 @@ app.UseSwaggerUI(c =>
 
 
 app.UseHttpsRedirection();
-
+app.UseCors("AngularPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 
